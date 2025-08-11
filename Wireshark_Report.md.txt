@@ -1,0 +1,61 @@
+Wireshark Packet Capture Report
+Name: Ram Dubey
+Date: 11 August 2025
+Tool Used: Wireshark (Free)
+Capture File: mycapture.pcapng
+Interface: Wi-Fi (active)
+Capture Duration: ~1 minute
+
+1) Protocols Identified
+TCP (Transmission Control Protocol) — Provides reliable, ordered, and error-checked delivery of data.
+
+Normal three-way handshake observed: [SYN] → [SYN, ACK] → [ACK].
+
+Connections to:
+
+Port 443 (HTTPS) → Secure website traffic (encrypted)
+
+Port 53 (DNS over TCP) → Large DNS responses transmitted over TCP.
+
+Example: 18930 → 53 [SYN] and 443 → 56872 [ACK].
+
+DNS (Domain Name System) — Resolves domain names into IP addresses.
+
+Queries for domains such as ab.chatgpt.com, google.com, youtube.com, accounts.google.com, and fonts.gstatic.com.
+
+Both A (IPv4) and AAAA (IPv6) record requests were observed.
+
+TLS (Transport Layer Security, TLSv1.2) — Encrypts communication between client and server.
+
+TLS Application Data packets observed following TCP handshake.
+
+Encrypted payload, so actual content is unreadable.
+
+ICMPv6 (Ping) — Used to test connectivity.
+
+Ping to google.com recorded.
+
+Round Trip Time: ~48–65 ms, 0% packet loss.
+
+2) Observations
+Majority of traffic was HTTPS over TCP port 443 (encrypted).
+
+Multiple DNS lookups to well-known services (Google, YouTube, ChatGPT).
+
+IPv6 was actively used for communication.
+
+No suspicious or unencrypted sensitive data was found in the capture.
+
+3) TCP Analysis
+Normal handshake and connection teardown observed.
+
+Secure encrypted data transfer (TLS) followed connection establishment.
+
+Port 443 → Secure browsing.
+
+Port 53 → DNS queries/responses over TCP.
+
+4) Conclusion
+The captured traffic represents normal web browsing activity, DNS resolution, and a ping test.
+No malicious or abnormal network behavior was detected.
+The majority of traffic is encrypted using TLS, ensuring confidentiality and security.
